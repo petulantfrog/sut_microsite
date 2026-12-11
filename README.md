@@ -51,3 +51,7 @@ The included `.github/workflows/deploy-hostinger.yml` SSHes into the VPS after a
 The VPS checkout needs read access to the GitHub repository. For a private repository, install a repository-scoped read-only deploy key on the VPS. Protect the `main` branch and review changes before deploying.
 
 The API and test-cleanup route are intended for a dedicated demo/staging system, not real customer data. Keep `APP_API_KEY` private and do not enable the deliberate `simulate_bug` or `hallucinate` test toggles for a production service.
+
+## DNS and HTTPS
+
+Point both the apex domain and `www` to the VPS IPv4 address. Caddy serves certificates for both names. Remove stale or duplicate A records that point to another server; requests may otherwise reach a machine that does not have the correct certificate. Keep an AAAA record only if the VPS has that IPv6 address and accepts HTTPS traffic on it. After changing DNS, verify both `https://your-domain` and `https://www.your-domain`.
